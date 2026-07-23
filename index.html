@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1" />
+<title>IronLog</title>
+<meta name="description" content="A simple, private workout tracker: build your workout plan, log sets and reps, and see your last performance every time." />
+
+<!-- PWA / iOS home-screen support -->
+<link rel="manifest" href="manifest.webmanifest" />
+<meta name="theme-color" content="#0f1115" media="(prefers-color-scheme: dark)" />
+<meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="IronLog" />
+<link rel="apple-touch-icon" href="icons/icon-180.png" />
+<link rel="icon" href="icons/icon-192.png" />
+
+<link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+<div id="app"></div>
+
+<nav id="tabbar" class="tabbar">
+  <button class="tab" data-route="#/home" aria-label="Home">
+    <svg viewBox="0 0 24 24"><path d="M12 3 2 12h3v8h6v-6h2v6h6v-8h3z"/></svg>
+    <span>Home</span>
+  </button>
+  <button class="tab" data-route="#/history" aria-label="History">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v5l3.5 2"/></svg>
+    <span>History</span>
+  </button>
+  <button class="tab" data-route="#/settings" aria-label="Settings">
+    <svg viewBox="0 0 24 24"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Zm7.4-3.5c0 .3 0 .6-.05.9l2 1.5-2 3.4-2.4-1a7.6 7.6 0 0 1-1.6.9l-.35 2.6h-4l-.35-2.6a7.6 7.6 0 0 1-1.6-.9l-2.4 1-2-3.4 2-1.5A6.6 6.6 0 0 1 4.6 12c0-.3 0-.6.05-.9l-2-1.5 2-3.4 2.4 1c.5-.4 1-.7 1.6-.9L9 3.7h4l.35 2.6c.6.2 1.1.5 1.6.9l2.4-1 2 3.4-2 1.5c.05.3.05.6.05.9Z"/></svg>
+    <span>Settings</span>
+  </button>
+</nav>
+
+<template id="tpl-confirm">
+  <div class="modal-backdrop">
+    <div class="modal">
+      <p class="modal-msg"></p>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" data-action="cancel">Cancel</button>
+        <button class="btn btn-danger" data-action="confirm">Delete</button>
+      </div>
+    </div>
+  </div>
+</template>
+
+<script src="js/storage.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/views.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
